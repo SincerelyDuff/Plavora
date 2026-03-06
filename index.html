@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plavora</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#0b0f14;
+color:white;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:#111827;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#00ffd5;
+}
+
+nav a{
+margin-left:20px;
+color:white;
+text-decoration:none;
+}
+
+.hero{
+text-align:center;
+padding:120px 20px;
+background:linear-gradient(180deg,#0b0f14,#131a22);
+}
+
+.hero h1{
+font-size:50px;
+color:#c084fc;
+}
+
+.hero p{
+opacity:.8;
+}
+
+.section{
+padding:70px 40px;
+}
+
+.about{
+background:#111827;
+text-align:center;
+}
+
+.button{
+display:inline-block;
+padding:12px 25px;
+background:#00ffd5;
+border-radius:6px;
+text-decoration:none;
+color:black;
+margin-top:15px;
+font-weight:bold;
+cursor:pointer;
+border:none;
+}
+
+.categories{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.card{
+background:#1f2937;
+padding:30px;
+border-radius:10px;
+transition:.2s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.upload-box{
+margin-top:20px;
+}
+
+.admin-login{
+display:none;
+text-align:center;
+padding:60px;
+}
+
+.admin-login input{
+padding:10px;
+margin:5px;
+border-radius:6px;
+border:none;
+}
+
+.dashboard{
+display:none;
+padding:60px;
+background:#111827;
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#111827;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Plavora</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#tools">AI Tools</a>
+<a href="#" onclick="showAdmin()">Admin</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>Welcome to Plavora</h1>
+<p>A hub for gaming tools, digital resources, and automation.</p>
+
+</section>
+
+<section class="section about">
+
+<h2>About Me</h2>
+
+<p>
+Welcome to Plavora. This platform offers tools and resources for gamers.
+</p>
+
+<a class="button" href="https://linktr.ee/MrDuff" target="_blank">
+Visit My Linktree
+</a>
+
+</section>
+
+<section class="section" id="tools">
+
+<h2>AI Tools</h2>
+
+<div class="card">
+
+<h3>File Processing Tool</h3>
+
+<p>Upload multiple files and process them automatically.</p>
+
+<input class="upload-box" type="file" multiple>
+
+<br><br>
+
+<button class="button">Start Processing</button>
+
+</div>
+
+</section>
+
+
+<section class="admin-login" id="adminLogin">
+
+<h2>Admin Login</h2>
+
+<input id="username" placeholder="Username">
+
+<br>
+
+<input id="password" type="password" placeholder="Password">
+
+<br>
+
+<button class="button" onclick="adminLogin()">Login</button>
+
+<p id="loginMessage"></p>
+
+</section>
+
+
+<section class="dashboard" id="dashboard">
+
+<h2>Admin Dashboard</h2>
+
+<p>Welcome Admin. This area is restricted.</p>
+
+<ul>
+<li>Manage uploaded files</li>
+<li>Manage tools</li>
+<li>View site activity</li>
+</ul>
+
+</section>
+
+
+<footer>
+
+<p>Plavora © 2026</p>
+
+</footer>
+
+
+<script>
+
+const ADMIN_USER = "duff"
+const ADMIN_PASS = "unpopularbutter"
+
+function showAdmin(){
+
+document.getElementById("adminLogin").style.display="block"
+
+window.scrollTo({
+top:document.getElementById("adminLogin").offsetTop,
+behavior:"smooth"
+})
+
+}
+
+function adminLogin(){
+
+const user = document.getElementById("username").value
+const pass = document.getElementById("password").value
+
+if(user === ADMIN_USER && pass === ADMIN_PASS){
+
+document.getElementById("adminLogin").style.display="none"
+document.getElementById("dashboard").style.display="block"
+
+}else{
+
+document.getElementById("loginMessage").innerText = "Incorrect login."
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
